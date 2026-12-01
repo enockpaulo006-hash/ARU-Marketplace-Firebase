@@ -929,4 +929,418 @@ let selectedOrderStatus = "all";
         }
     }
 
+    // LOST & FOUND MODERATION
+
+    function showLostFoundMessage(message) {
+        if (!lostFoundList) return;
+
+        lostFoundList.replaceChildren();
+
+        const paragraph = document.createElement("p");
+        paragraph.className = "my-products-message";
+        paragraph.textContent = message;
+
+        lostFoundList.appendChild(paragraph);
+    }
+
+    function lostFoundDate(value) {
+        if (!value) return "Date unavailable";
+
+        if (typeof value.toDate === "function") {
+            return value.toDate().toLocaleString("en-TZ");
+        }
+
+        const date = new Date(value);
+
+        return Number.isNaN(date.getTime())
+            ? "Date unavailable"
+            : date.toLocaleString("en-TZ");
+    }
+
+    // LOAD PRIVATE REPORTS
+    async function loadLostFoundReports() {
+        if (!authorized || lostFoundLoading || !lostFoundList) return;
+
+        lostFoundLoading = true;
+
+        if (lostFoundRefresh) {
+            lostFoundRefresh.disabled = true;
+        }
+
+        showLostFoundMessage("Loading Lost & Found reports...");
+
+        if (lostFoundCount) {
+            lostFoundCount.textContent = "Loading...";
+        }
+
+        try {
+            const snapshot = await getDocs(
+                collection(db, "lostFoundReports")
+            );
+
+            lostFoundReports = snapshot.docs.map((item) => ({
+                id: item.id,
+                ...item.data()
+            }));
+
+            lostFoundReports.sort((a, b) => {
+                const dateA = a.createdAt?.toMillis?.() || 0;
+                const dateB = b.createdAt?.toMillis?.() || 0;
+
+                return dateB - dateA;
+            });
+
+            renderLostFoundReports();
+
+        } catch (error) {
+            console.error("Could not load Lost & Found reports:", error);
+
+            showLostFoundMessage(
+                `Could not load reports: ${
+                    error.code || error.message || "Unknown error"
+                }`
+            );
+
+            if (lostFoundCount) {
+                lostFoundCount.textContent = "Report loading failed";
+            }
+
+        } finally {
+            lostFoundLoading = false;
+
+            if (lostFoundRefresh) {
+                lostFoundRefresh.disabled = false;
+            }
+        }
+    }
+
+    // RENDER REPORTS
+    function renderLostFoundReports() {
+        if (!lostFoundList || !lostFoundCount) return;
+
+        lostFoundList.replaceChildren();
+
+        const term = (lostFoundSearch?.value || "")
+            .trim()
+            .toLowerCase();
+
+        const filtered = lostFoundReports.filter((report) => {
+            const status = report.status || "pending";
+
+            const matchesStatus =
+                selectedLostFoundStatus === "all" ||
+                status === selectedLostFoundStatus;
+
+            const searchable = [
+                report.itemType,
+                report.description,
+                report.location,
+                report.reporterPhone,
+                report.reporterId,
+                report.itemDate,
+                report.id
+            ]
+                .map((value) => String(value || ""))
+                .join(" ")
+                .toLowerCase();
+
+            return matchesStatus && searchable.includes(term);
+        });
+
+        lostFoundCount.textContent =
+            `${filtered.length} matching report${
+                filtered.length === 1 ? "" : "s"
+            }`;
+
+        if (!filtered.length) {
+            showLostFoundMessage(
+                "No Lost & Found reports match this filter or search."
+            );
+            return;
+        }
+
+        filtered.forEach((report) => {
+            lostFoundList.appendChild(createLostFoundCard(report));
+        });
+    }
+
+    // CREATE REPORT CARD
+    function createLostFoundCard(report) {
+        const card = document.createElement("article");
+        card.className = "my-product-card";
+
+        const image = document.createElement("img");
+        image.className = "my-product-image";
+        image.src = report.imageUrl || "";
+        image.alt = "Reported item";
+        image.loading = "lazy";
+
+        image.onerror = () => {
+            image.onerror = null;
+            image.alt = "Image unavailable";
+            image.removeAttribute("src");
+        };
+
+        const details = document.createElement("div");
+        details.className = "my-product-details";
+
+        const title = document.createElement("h3");
+        title.textContent =
+            `${report.itemType === "lost" ? "Lost item" : "Found item"}`;
+
+        const description = document.createElement("p");
+        description.textContent =
+            `Description: ${report.description || "Not provided"}`;
+
+        const location = document.createElement("p");
+        location.textContent =
+            `Location: ${report.location || "Not provided"}`;
+
+        const itemDate = document.createElement("p");
+        itemDate.textContent =
+            `Date of incident: ${report.itemDate || "Not provided"}`;
+
+        const phone = document.createElement("p");
+        phone.textContent =
+            `Reporter phone: ${report.reporterPhone || "Not provided"}`;
+
+        const reporter = document.createElement("p");
+        reporter.className = "my-product-date";
+        reporter.textContent =
+            `Reporter UID: ${report.reporterId || "Unknown"}`;
+
+        const submitted = document.createElement("p");
+        submitted.className = "my-product-date";
+        submitted.textContent =
+            `Submitted: ${lostFoundDate(report.createdAt)}`;
+
+        const status = document.createElement("span");
+        status.className =
+            `my-product-status status-${report.status || "pending"}`;
+
+        const statusLabels = {
+            pending: "Pending Review",
+            approved: "Approved",
+            rejected: "Rejected",
+            removed: "Removed"
+        };
+
+        status.textContent =
+            statusLabels[report.status] || report.status || "Unknown";
+
+        details.append(
+            title,
+            description,
+            location,
+            itemDate,
+            phone,
+            reporter,
+            submitted,
+            status
+        );
+
+        if (report.status === "pending") {
+            const actions = document.createElement("div");
+            actions.className = "my-product-actions";
+
+            const approveButton = document.createElement("button");
+            approveButton.type = "button";
+            approveButton.className = "my-product-edit-button";
+            approveButton.textContent = "Approve";
+
+            approveButton.addEventListener("click", () => {
+                reviewLostFoundReport(report, "approved", approveButton);
+            });
+
+            const rejectButton = document.createElement("button");
+            rejectButton.type = "button";
+            rejectButton.className = "my-product-delete-button";
+            rejectButton.textContent = "Reject";
+
+            rejectButton.addEventListener("click", () => {
+                reviewLostFoundReport(report, "rejected", rejectButton);
+            });
+
+            actions.append(approveButton, rejectButton);
+            details.appendChild(actions);
+
+        } else if (report.status === "approved") {
+            const actions = document.createElement("div");
+            actions.className = "my-product-actions";
+
+            const removeButton = document.createElement("button");
+            removeButton.type = "button";
+            removeButton.className = "my-product-delete-button";
+            removeButton.textContent = "Remove from public listing";
+
+            removeButton.addEventListener("click", () => {
+                removeLostFoundReport(report, removeButton);
+            });
+
+            actions.appendChild(removeButton);
+            details.appendChild(actions);
+        }
+
+        card.append(image, details);
+
+        return card;
+    }
+
+    // APPROVE OR REJECT REPORT
+    async function reviewLostFoundReport(report, newStatus, button) {
+        if (!authorized || !auth.currentUser) {
+            alert("You are not authorized to review reports.");
+            return;
+        }
+
+        if (!["approved", "rejected"].includes(newStatus)) return;
+
+        const action = newStatus === "approved" ? "approve" : "reject";
+
+        if (!window.confirm(
+            `Are you sure you want to ${action} this ${report.itemType} item?`
+        )) {
+            return;
+        }
+
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Processing...";
+        }
+
+        try {
+            const reportRef = doc(db, "lostFoundReports", report.id);
+            const latestSnapshot = await getDoc(reportRef);
+
+            if (!latestSnapshot.exists()) {
+                alert("This report no longer exists.");
+                await loadLostFoundReports();
+                return;
+            }
+
+            if (latestSnapshot.data().status !== "pending") {
+                alert("This report is no longer pending. Refreshing.");
+                await loadLostFoundReports();
+                return;
+            }
+
+            if (newStatus === "approved") {
+                if (
+                    typeof report.imageUrl !== "string" ||
+                    !report.imageUrl.startsWith("https://res.cloudinary.com/")
+                ) {
+                    alert("This report does not have a valid Cloudinary image.");
+                    return;
+                }
+
+                // Publish only the image and approval timestamp.
+                await setDoc(
+                    doc(db, "lostFoundPublic", report.id),
+                    {
+                        imageUrl: report.imageUrl,
+                        approvedAt: serverTimestamp()
+                    }
+                );
+            }
+
+            await updateDoc(reportRef, {
+                status: newStatus,
+                reviewedBy: auth.currentUser.uid,
+                reviewedAt: serverTimestamp()
+            });
+
+            alert(
+                newStatus === "approved"
+                    ? "Report approved and image published."
+                    : "Report rejected."
+            );
+
+            await loadLostFoundReports();
+
+        } catch (error) {
+            console.error("Lost & Found review failed:", error);
+
+            alert(
+                `Review failed: ${
+                    error.code || error.message || "Unknown error"
+                }. Check Firestore rules.`
+            );
+
+        } finally {
+            if (button) {
+                button.disabled = false;
+                button.textContent =
+                    newStatus === "approved" ? "Approve" : "Reject";
+            }
+        }
+    }
+
+    // REMOVE AN APPROVED REPORT FROM PUBLIC VIEW
+    async function removeLostFoundReport(report, button) {
+        if (!authorized || !auth.currentUser) {
+            alert("You are not authorized to remove reports.");
+            return;
+        }
+
+        if (report.status !== "approved") {
+            alert("Only approved reports can be removed from public view.");
+            return;
+        }
+
+        const confirmed = window.confirm(
+            "Remove this item from the public Lost & Found gallery? " +
+            "The private report will remain available to moderators."
+        );
+
+        if (!confirmed) return;
+
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Removing...";
+        }
+
+        try {
+            const reportRef = doc(db, "lostFoundReports", report.id);
+            const publicRef = doc(db, "lostFoundPublic", report.id);
+
+            const latestSnapshot = await getDoc(reportRef);
+
+            if (
+                !latestSnapshot.exists() ||
+                latestSnapshot.data().status !== "approved"
+            ) {
+                alert("This report is no longer approved. Refreshing.");
+                await loadLostFoundReports();
+                return;
+            }
+
+            await deleteDoc(publicRef);
+
+            await updateDoc(reportRef, {
+                status: "removed",
+                reviewedBy: auth.currentUser.uid,
+                reviewedAt: serverTimestamp()
+            });
+
+            alert("Item removed from the public Lost & Found gallery.");
+
+            await loadLostFoundReports();
+
+        } catch (error) {
+            console.error("Could not remove Lost & Found report:", error);
+
+            alert(
+                `Removal failed: ${
+                    error.code || error.message || "Unknown error"
+                }. Check Firestore rules.`
+            );
+
+        } finally {
+            if (button) {
+                button.disabled = false;
+                button.textContent = "Remove from public listing";
+            }
+        }
+    }
+
     console.log("ARU Marketplace Moderator initialized.");
