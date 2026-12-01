@@ -12,6 +12,7 @@ import {
     updateDoc,
     deleteDoc,
     setDoc,
+    writeBatch,
     serverTimestamp
 } from "firebase/firestore";
 
@@ -1186,22 +1187,27 @@ let selectedOrderStatus = "all";
         return card;
     }
 
-    // APPROVE OR REJECT REPORT
+
+    // APPROVE OR REJECT LOST & FOUND REPORT
     async function reviewLostFoundReport(report, newStatus, button) {
+
         if (!authorized || !auth.currentUser) {
             alert("You are not authorized to review reports.");
             return;
         }
 
-        if (!["approved", "rejected"].includes(newStatus)) return;
+        if (!["approved", "rejected"].includes(newStatus)) {
+            alert("Invalid review status.");
+            return;
+        }
 
         const action = newStatus === "approved" ? "approve" : "reject";
 
-        if (!window.confirm(
+        const confirmed = window.confirm(
             `Are you sure you want to ${action} this ${report.itemType} item?`
-        )) {
-            return;
-        }
+        );
+
+        if (!confirmed) return;
 
         if (button) {
             button.disabled = true;
@@ -1218,41 +1224,52 @@ let selectedOrderStatus = "all";
                 return;
             }
 
-            if (latestSnapshot.data().status !== "pending") {
-                alert("This report is no longer pending. Refreshing.");
+            const latestReport = latestSnapshot.data();
+
+            if (latestReport.status !== "pending") {
+                alert("This report is no longer pending. Refreshing the list.");
                 await loadLostFoundReports();
                 return;
             }
 
+            // APPROVE: validate image and publish it.
             if (newStatus === "approved") {
                 if (
-                    typeof report.imageUrl !== "string" ||
-                    !report.imageUrl.startsWith("https://res.cloudinary.com/")
+                    typeof latestReport.imageUrl !== "string" ||
+                    !latestReport.imageUrl.startsWith(
+                        "https://res.cloudinary.com/"
+                    )
                 ) {
                     alert("This report does not have a valid Cloudinary image.");
                     return;
                 }
+            }
 
-                // Publish only the image and approval timestamp.
-                await setDoc(
+            // Update private report and public image atomically.
+            const batch = writeBatch(db);
+
+            if (newStatus === "approved") {
+                batch.set(
                     doc(db, "lostFoundPublic", report.id),
                     {
-                        imageUrl: report.imageUrl,
+                        imageUrl: latestReport.imageUrl,
                         approvedAt: serverTimestamp()
                     }
                 );
             }
 
-            await updateDoc(reportRef, {
+            batch.update(reportRef, {
                 status: newStatus,
                 reviewedBy: auth.currentUser.uid,
                 reviewedAt: serverTimestamp()
             });
 
+            await batch.commit();
+
             alert(
                 newStatus === "approved"
-                    ? "Report approved and image published."
-                    : "Report rejected."
+                    ? "Report approved and image published successfully."
+                    : "Report rejected successfully."
             );
 
             await loadLostFoundReports();
@@ -1263,7 +1280,7 @@ let selectedOrderStatus = "all";
             alert(
                 `Review failed: ${
                     error.code || error.message || "Unknown error"
-                }. Check Firestore rules.`
+                }. Check your Firestore rules.`
             );
 
         } finally {
@@ -1274,6 +1291,7 @@ let selectedOrderStatus = "all";
             }
         }
     }
+
 
     // REMOVE AN APPROVED REPORT FROM PUBLIC VIEW
     async function removeLostFoundReport(report, button) {
