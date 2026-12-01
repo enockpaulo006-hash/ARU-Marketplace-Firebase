@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#065597">
+    <meta name="description" content="Browse lost and found items at ARU Marketplace.">
+
+    <title>Lost &amp; Found | ARU Marketplace</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/src/lost-found.css">
+</head>
+
+<body>
+
+    <header class="lf-header">
+        <a class="lf-back" href="/home.html" aria-label="Back to marketplace">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+
+        <div>
+            <h1>Lost &amp; Found</h1>
+            <p>ARU Marketplace</p>
+        </div>
+    </header>
+
+    <main class="lf-main">
+
+        <section class="lf-intro">
+            <span class="lf-eyebrow">ARU COMMUNITY</span>
+
+            <h2>Help reunite people with their belongings.</h2>
+
+            <p>
+                Browse approved item photos or submit a report
+                about something you lost or found.
+            </p>
+
+            <button type="button" class="lf-primary-button" id="lf-toggle-form">
+                <i class="bi bi-plus-circle"></i>
+                Report a Lost or Found Item
+            </button>
+        </section>
+
+        <!-- REPORT FORM -->
+        <section class="lf-form-panel" id="lf-form-panel" hidden>
+
+            <div class="lf-section-heading">
+                <div>
+                    <h2>Submit a report</h2>
+                    <p>
+                        Your report will be reviewed before anything
+                        is shown publicly.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="lf-close-button"
+                    id="lf-close-form"
+                    aria-label="Close form"
+                >
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div id="lf-auth-notice" class="lf-notice" hidden>
+                <p>
+                    You need to sign in to submit a report.
+                    You can still browse approved item photos without signing in.
+                </p>
+
+                <a href="/login.html">Log in</a>
+                <span>or</span>
+                <a href="/register.html">Create an account</a>
+            </div>
+
+            <form id="lf-report-form">
+
+                <div class="lf-form-grid">
+
+                    <div class="lf-field">
+                        <label for="lf-item-type">Report type</label>
+
+                        <select id="lf-item-type" required>
+                            <option value="">Choose report type</option>
+                            <option value="lost">I lost an item</option>
+                            <option value="found">I found an item</option>
+                        </select>
+                    </div>
+
+                    <div class="lf-field">
+                        <label for="lf-item-date">Date lost or found</label>
+                        <input id="lf-item-date" type="date" required>
+                    </div>
+
+                    <div class="lf-field lf-full">
+                        <label for="lf-description">Item description</label>
+
+                        <textarea
+                            id="lf-description"
+                            rows="3"
+                            maxlength="1000"
+                            placeholder="Describe the item so the moderator can identify it."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="lf-field">
+                        <label for="lf-location">Location</label>
+
+                        <input
+                            id="lf-location"
+                            type="text"
+                            maxlength="150"
+                            placeholder="Where was it lost or found?"
+                            required
+                        >
+                    </div>
+
+                    <div class="lf-field">
+                        <label for="lf-phone">Your phone number</label>
+
+                        <input
+                            id="lf-phone"
+                            type="tel"
+                            inputmode="numeric"
+                            placeholder="07XXXXXXXX or 06XXXXXXXX"
+                            pattern="0[67][0-9]{8}"
+                            maxlength="10"
+                            required
+                        >
+
+                        <small>
+                            This number is private and visible only to authorized moderators.
+                        </small>
+                    </div>
+
+                    <div class="lf-field lf-full">
+                        <label for="lf-image">Item photo</label>
+
+                        <input
+                            id="lf-image"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            required
+                        >
+
+                        <small>
+                            Use a clear photo of the item. Maximum original image size: 5 MB.
+                        </small>
+
+                        <div id="lf-image-preview" class="lf-image-preview" hidden>
+                            <img id="lf-preview-image" alt="Selected item preview">
+                        </div>
+                    </div>
+
+                </div>
+
+                <p id="lf-form-message" class="lf-message" role="status"></p>
+
+                <button
+                    type="submit"
+                    class="lf-primary-button lf-submit-button"
+                    id="lf-submit-button"
+                >
+                    <i class="bi bi-send"></i>
+                    Submit for moderator review
+                </button>
+
+            </form>
+        </section>
+
+        <!-- PUBLIC APPROVED ITEMS -->
+        <section class="lf-public-section">
+
+            <div class="lf-section-heading">
+                <div>
+                    <h2>Approved item photos</h2>
+                    <p>
+                        Only photos approved by a moderator appear here.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="lf-refresh-button"
+                    id="lf-refresh"
+                >
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Refresh
+                </button>
+            </div>
+
+            <div
+                id="lf-public-message"
+                class="lf-public-message"
+                aria-live="polite"
+            >
+                Loading approved item photos...
+            </div>
+
+            <div id="lf-public-grid" class="lf-public-grid"></div>
+
+        </section>
+
+        <!-- MODERATOR CONTACT -->
+        <section class="lf-contact">
+
+            <i class="bi bi-info-circle"></i>
+
+            <div>
+                <h2>Need more information?</h2>
+
+                <p>
+                    Contact the ARU Marketplace moderator.
+                    Reporter contact details are not displayed publicly.
+                </p>
+
+                <a
+                    href="https://wa.me/255613938219"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <i class="bi bi-whatsapp"></i>
+                    Contact moderator: 0613938219
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="/src/lost-found.js"></script>
+
+</body>
+</html>
