@@ -49,6 +49,36 @@ let marketplaceOrders = [];
 let ordersLoading = false;
 let selectedOrderStatus = "all";
 
+// LOST & FOUND DASHBOARD ELEMENTS
+
+const lostFoundSection = document.getElementById(
+    "moderator-lost-found-section"
+);
+
+const lostFoundList = document.getElementById(
+    "moderator-lost-found-list"
+);
+
+const lostFoundCount = document.getElementById(
+    "moderator-lost-found-count"
+);
+
+const lostFoundSearch = document.getElementById(
+    "moderator-lost-found-search"
+);
+
+const lostFoundRefresh = document.getElementById(
+    "moderator-lost-found-refresh"
+);
+
+const lostFoundFilterButtons = document.querySelectorAll(
+    ".lost-found-filter"
+);
+
+let lostFoundReports = [];
+let lostFoundLoading = false;
+let selectedLostFoundStatus = "pending";
+
 // INITIALIZE
 
 if (!list || !count || !searchInput) {
