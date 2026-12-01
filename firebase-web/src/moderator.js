@@ -199,7 +199,7 @@ let selectedOrderStatus = "all";
 
         orderFilterButtons.forEach((button) => {
             button.addEventListener("click", () => {
-                selectedOrderStatus = button.dataset.status || "all";
+                selectedOrderStatus = button.dataset.orderStatus || "all";
 
                 orderFilterButtons.forEach((item) => {
                     const active = item === button;
