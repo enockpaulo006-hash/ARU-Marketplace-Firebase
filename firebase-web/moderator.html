@@ -311,6 +311,14 @@
             >
                 <i class="bi bi-receipt"></i> Orders
             </button>
+            <button
+            type="button"
+            class="moderator-tab"
+            data-section="lost-found"
+            aria-pressed="false"
+        >
+            <i class="bi bi-search"></i> Lost &amp; Found
+        </button>
         </nav>
 
         <!-- PRODUCTS SECTION -->
@@ -422,6 +430,75 @@
                     <i class="bi bi-arrow-clockwise"></i> Refresh orders
                 </button>
             </div>
+        </section>
+        
+                <!-- LOST & FOUND MODERATION SECTION -->
+        <section id="moderator-lost-found-section" hidden>
+
+            <section class="my-products-summary">
+                <h2>Lost &amp; Found Reports</h2>
+                <p>
+                    Review submitted lost and found items. Reporter information
+                    is visible only to authorized moderators.
+                </p>
+                <div id="moderator-lost-found-count" class="product-count">
+                    Reports have not been loaded yet.
+                </div>
+            </section>
+
+            <section class="moderator-search">
+                <label for="moderator-lost-found-search">
+                    Search reports
+                </label>
+                <input
+                    id="moderator-lost-found-search"
+                    type="search"
+                    placeholder="Search description, location, phone or reporter UID"
+                    autocomplete="off"
+                >
+            </section>
+
+            <nav class="moderator-filters" aria-label="Filter Lost and Found reports">
+                <button type="button" class="lost-found-filter active"
+                    data-lost-found-status="pending" aria-pressed="true">
+                    Pending
+                </button>
+
+                <button type="button" class="lost-found-filter"
+                    data-lost-found-status="approved" aria-pressed="false">
+                    Approved
+                </button>
+
+                <button type="button" class="lost-found-filter"
+                    data-lost-found-status="rejected" aria-pressed="false">
+                    Rejected
+                </button>
+
+                <button type="button" class="lost-found-filter"
+                    data-lost-found-status="all" aria-pressed="false">
+                    All
+                </button>
+            </nav>
+
+            <section
+                id="moderator-lost-found-list"
+                aria-label="Lost and Found reports"
+                aria-live="polite"
+                aria-busy="true"
+            >
+                <p class="my-products-message">Loading reports...</p>
+            </section>
+
+            <div class="moderator-refresh">
+                <button
+                    type="button"
+                    id="moderator-lost-found-refresh"
+                    class="btn btn-outline-primary"
+                >
+                    <i class="bi bi-arrow-clockwise"></i> Refresh reports
+                </button>
+            </div>
+
         </section>
 
     </main>
