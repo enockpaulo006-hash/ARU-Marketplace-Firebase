@@ -2327,9 +2327,7 @@ button {
 }
 
 
-/* =========================================================
-   MOBILE BOTTOM NAV
-   ========================================================= */
+/* MOBILE BOTTOM NAV */
 
 @media (max-width: 600px) {
 
@@ -2352,9 +2350,7 @@ button {
 }
 
 
-/* =========================================================
-   AUTH PAGES
-   ========================================================= */
+/*AUTH PAGES */
 
 .auth-page {
     background:
@@ -2394,9 +2390,7 @@ button {
 }
 
 
-/* =========================================================
-   MESSAGES
-   ========================================================= */
+/*MESSAGES */
 
 .sell-message.success {
     border-left: 4px solid var(--aru-olive);
@@ -2407,9 +2401,7 @@ button {
 }
 
 
-/* =========================================================
-   SMALL ARU ACCENT
-   ========================================================= */
+/* SMALL ARU ACCENT */
 
 .aru-accent {
     color: var(--aru-orange);
@@ -2418,9 +2410,7 @@ button {
 .aru-blue {
     color: var(--aru-blue);
 }
-/* =========================================================
-   FINAL MOBILE BOTTOM NAVIGATION
-   ========================================================= */
+/* FINAL MOBILE BOTTOM NAVIGATION */
 
 .bottom-nav {
     position: fixed !important;
@@ -2548,9 +2538,7 @@ button {
         font-size: 23px !important;
     }
 }
-/* =========================================================
-   PRODUCTS SECTION HEADER
-   ========================================================= */
+/* PRODUCTS SECTION HEADER */
 
 .products-section .section-heading {
     width: 100%;
@@ -2640,9 +2628,7 @@ button {
         font-size: 12px;
     }
 }
-/* =========================================================
-   COMPACT CATEGORY SELECTOR
-   ========================================================= */
+/*COMPACT CATEGORY SELECTOR */
 
 .categories-section {
     width: 100%;
@@ -2797,9 +2783,7 @@ button {
 }
 
 
-/* =========================================================
-   EXPANDED CATEGORY MENU
-   ========================================================= */
+/* EXPANDED CATEGORY MENU */
 
 .category-menu {
     display: grid;
@@ -2881,9 +2865,7 @@ button {
 }
 
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
+/* MOBILE */
 
 @media (max-width: 600px) {
 
@@ -2913,9 +2895,7 @@ button {
     }
 }
 
-/* =========================================================
-   HIDE CATEGORY MENU BY DEFAULT
-   ========================================================= */
+/* HIDE CATEGORY MENU BY DEFAULT */
 
 #category-menu[hidden] {
     display: none !important;
@@ -3317,9 +3297,7 @@ button {
     flex: 0 0 auto;
 }
 
-/* =========================================
-   ARU MARKETPLACE - ORDERS PAGE
-========================================= */
+/*ARU MARKETPLACE - ORDERS PAGE */
 
 .orders-filters {
     display: flex;
@@ -3838,9 +3816,7 @@ body:has(.profile-page) .page-header p {
 }
 
 
-/* ========================================
-   PASSWORD FIELD — MOBILE + DESKTOP FIX
-======================================== */
+/* PASSWORD FIELD — MOBILE + DESKTOP FIX */
 
 .password-field {
     position: relative !important;
@@ -4322,9 +4298,7 @@ body:has(.profile-page) .page-header p {
     }
 }
 
-/* ========================================
-   ARU MARKETPLACE NOTIFICATIONS
-======================================== */
+/* ARU MARKETPLACE NOTIFICATIONS */
 #aru-notification-root {
     position: fixed;
     top: 14px;
@@ -4473,9 +4447,7 @@ body:has(.profile-page) #logout-button {
     color: #ffffff;
 }
 
-/* ========================================
-   ARU MARKETPLACE - FIVE ITEM BOTTOM NAV
-======================================== */
+/* ARU MARKETPLACE - FIVE ITEM BOTTOM NAV*/
 
 .bottom-nav {
     display: flex !important;
