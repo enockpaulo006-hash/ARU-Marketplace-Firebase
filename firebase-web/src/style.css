@@ -1852,10 +1852,8 @@ body {
         aspect-ratio: 1 / 0.9;
     }
 }
-/* =========================================================
-   ARU MARKETPLACE — BRAND DESIGN SYSTEM
-   Based on Ardhi University visual identity
-   ========================================================= */
+/* ARU MARKETPLACE — BRAND DESIGN SYSTEM
+   Based on Ardhi University visual identity */
 
 :root {
     --aru-blue: #065597;
@@ -1875,9 +1873,7 @@ body {
 }
 
 
-/* =========================================================
-   GLOBAL
-   ========================================================= */
+/* GLOBAL */
 
 body {
     background: var(--aru-bg);
@@ -1893,9 +1889,7 @@ button {
 }
 
 
-/* =========================================================
-   MAIN MARKETPLACE HEADER
-   ========================================================= */
+/* MAIN MARKETPLACE HEADER*/
 
 .marketplace-header {
     background: var(--aru-blue);
@@ -1931,9 +1925,7 @@ button {
 }
 
 
-/* =========================================================
-   LOGOUT BUTTON
-   ========================================================= */
+/* LOGOUT BUTTON */
 
 #logout-button {
     color: var(--aru-white);
@@ -1947,9 +1939,7 @@ button {
 }
 
 
-/* =========================================================
-   SEARCH
-   ========================================================= */
+/* SEARCH */
 
 .search-container input,
 #search-input {
@@ -1965,9 +1955,7 @@ button {
 }
 
 
-/* =========================================================
-   CATEGORY CARDS
-   ========================================================= */
+/* CATEGORY CARDS */
 
 .category-card {
     background: var(--aru-white);
@@ -1991,9 +1979,7 @@ button {
 }
 
 
-/* =========================================================
-   MARKETPLACE SECTION
-   ========================================================= */
+/* MARKETPLACE SECTION */
 
 .marketplace-section-title {
     color: var(--aru-text);
@@ -2016,9 +2002,7 @@ button {
 }
 
 
-/* =========================================================
-   PRODUCT CARDS
-   ========================================================= */
+/* PRODUCT CARDS */
 
 .product-card {
     background: var(--aru-card);
@@ -2062,9 +2046,7 @@ button {
 }
 
 
-/* =========================================================
-   PRODUCT DETAILS PAGE
-   ========================================================= */
+/* PRODUCT DETAILS PAGE*/
 
 .product-details-page {
     background: var(--aru-bg);
@@ -2134,9 +2116,7 @@ button {
 }
 
 
-/* =========================================================
-   SELL PAGE
-   ========================================================= */
+/* SELL PAGE*/
 
 .product-form-card {
     background: var(--aru-white);
