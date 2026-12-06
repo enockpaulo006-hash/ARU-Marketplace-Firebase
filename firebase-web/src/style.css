@@ -1,7 +1,4 @@
-/* ========================================
-   GLOBAL
-======================================== */
-
+/* GLOBAL */
 * {
     box-sizing: border-box;
 }
@@ -13,10 +10,7 @@ body {
     color: #111;
 }
 
-
-/* ========================================
-   AUTHENTICATION CONTAINER
-======================================== */
+/* AUTHENTICATION CONTAINER */
 
 .auth-container {
     width: min(450px, 92%);
@@ -28,9 +22,7 @@ body {
 }
 
 
-/* ========================================
-   AUTH HEADINGS
-======================================== */
+/* AUTH HEADINGS */
 
 .auth-container h1 {
     text-align: center;
@@ -47,9 +39,7 @@ body {
 }
 
 
-/* ========================================
-   AUTH FORM
-======================================== */
+/* AUTH FORM */
 
 .auth-container form {
     display: flex;
@@ -58,9 +48,7 @@ body {
 }
 
 
-/* ========================================
-   AUTH INPUTS
-======================================== */
+/* AUTH INPUTS */
 
 .auth-container input,
 .auth-container select {
@@ -83,9 +71,7 @@ body {
 }
 
 
-/* ========================================
-   AUTH BUTTONS
-======================================== */
+/* AUTH BUTTONS */
 
 .auth-container button {
     width: 100%;
@@ -113,18 +99,14 @@ body {
 }
 
 
-/* ========================================
-   FORGOT PASSWORD
-======================================== */
+/* FORGOT PASSWORD */
 
 #forgot-password {
     margin-top: 12px;
 }
 
 
-/* ========================================
-   AUTH MESSAGE
-======================================== */
+/* AUTH MESSAGE */
 
 #message {
     min-height: 24px;
@@ -135,9 +117,7 @@ body {
 }
 
 
-/* ========================================
-   AUTH LINK
-======================================== */
+/* AUTH LINK */
 
 .auth-link {
     margin: 22px 0 0;
@@ -157,9 +137,7 @@ body {
 }
 
 
-/* ========================================
-   MARKETPLACE HEADER
-======================================== */
+/* MARKETPLACE HEADER */
 
 .marketplace-header {
     background: #111;
@@ -198,9 +176,7 @@ body {
 }
 
 
-/* ========================================
-   LOGOUT BUTTON
-======================================== */
+/* LOGOUT BUTTON */
 
 .logout-button {
     display: flex;
@@ -231,9 +207,7 @@ body {
 }
 
 
-/* ========================================
-   MARKETPLACE MAIN CONTAINER
-======================================== */
+/* MARKETPLACE MAIN CONTAINER */
 
 .marketplace-container {
     width: min(1200px, 94%);
@@ -242,9 +216,7 @@ body {
 }
 
 
-/* ========================================
-   WELCOME SECTION
-======================================== */
+/* WELCOME SECTION */
 
 .welcome-section {
     margin-bottom: 24px;
@@ -273,9 +245,7 @@ body {
 }
 
 
-/* ========================================
-   SEARCH
-======================================== */
+/* SEARCH */
 
 .search-section {
     margin-bottom: 32px;
@@ -325,9 +295,7 @@ body {
 }
 
 
-/* ========================================
-   SECTION HEADING
-======================================== */
+/* SECTION HEADING */
 
 .section-heading {
     display: flex;
@@ -344,9 +312,7 @@ body {
 }
 
 
-/* ========================================
-   CATEGORIES
-======================================== */
+/* CATEGORIES */
 
 .categories-section {
     margin-bottom: 36px;
