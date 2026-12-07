@@ -185,9 +185,8 @@ function createProductForm() {
     }
 }
 
-// --------------------------------------------------
 // IMAGE UPLOAD + COMPRESSION
-// --------------------------------------------------
+
 
 function setupProductImageUpload(productCard) {
     const input = productCard.querySelector(".product-images-input");
@@ -265,10 +264,8 @@ function setupProductImageUpload(productCard) {
         input.value = "";
     });
 }
-
-// --------------------------------------------------
 // OPTIMIZE IMAGE
-// --------------------------------------------------
+
 
 async function optimizeImage(file) {
     const image = await loadImage(file);
@@ -348,9 +345,9 @@ async function optimizeImage(file) {
     );
 }
 
- // --------------------------------------------------
+
 // LOAD IMAGE
-// --------------------------------------------------
+
 
 function loadImage(file) {
     return new Promise((resolve, reject) => {
@@ -371,9 +368,8 @@ function loadImage(file) {
     });
 }
 
-// --------------------------------------------------
 // CANVAS TO BLOB
-// --------------------------------------------------
+
 
 function canvasToBlob(canvas, type, quality) {
     return new Promise((resolve, reject) => {
@@ -391,9 +387,8 @@ function canvasToBlob(canvas, type, quality) {
     });
 }
 
-// --------------------------------------------------
 // CREATE OPTIMIZED FILE NAME
-// --------------------------------------------------
+
 
 function createOptimizedFileName(originalName) {
     const baseName = originalName
@@ -404,9 +399,8 @@ function createOptimizedFileName(originalName) {
     return `${baseName}-${Date.now()}.jpg`;
 }
 
-// --------------------------------------------------
 // UPLOAD IMAGE TO CLOUDINARY
-// --------------------------------------------------
+
 
 async function uploadToCloudinary(file) {
     const formData = new FormData();
@@ -446,9 +440,8 @@ async function uploadToCloudinary(file) {
     };
 }
 
-// --------------------------------------------------
 // IMAGE PREVIEW WITH OPTIONAL PHOTO PRICE
-// --------------------------------------------------
+
 
 function addImagePreview(productCard, file, previewGrid) {
     const preview = document.createElement("div");
@@ -534,9 +527,8 @@ function addImagePreview(productCard, file, previewGrid) {
     previewGrid.appendChild(preview);
 }
 
-// --------------------------------------------------
 // REFRESH IMAGE NUMBERS
-// --------------------------------------------------
+
 
 function refreshImageNumbers(productCard) {
     const previews =
@@ -561,9 +553,8 @@ function refreshImageNumbers(productCard) {
     });
 }
 
-// --------------------------------------------------
 // FORMAT FILE SIZE
-// --------------------------------------------------
+
 
 function formatFileSize(bytes) {
     if (bytes < 1024) {
@@ -577,9 +568,8 @@ function formatFileSize(bytes) {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
- // --------------------------------------------------
 // RENUMBER PRODUCTS
-// --------------------------------------------------
+
 
 function renumberProducts() {
     const cards =
@@ -601,9 +591,9 @@ function renumberProducts() {
     productCount = cards.length;
 }
 
-// --------------------------------------------------
+
 // ADD ANOTHER PRODUCT
-// --------------------------------------------------
+
 
 addProductButton.addEventListener("click", () => {
     createProductForm();
@@ -619,9 +609,8 @@ addProductButton.addEventListener("click", () => {
     });
 });
 
-// --------------------------------------------------
+
 // SUBMIT ALL PRODUCTS
-// --------------------------------------------------
 
 submitAllButton.addEventListener("click", async () => {
     const cards =
@@ -724,9 +713,8 @@ submitAllButton.addEventListener("click", async () => {
                 (card.selectedFiles || []).length;
         });
 
-        // ------------------------------------------
+
         // PROCESS EACH PRODUCT
-        // ------------------------------------------
 
         for (const card of cards) {
             const title =
@@ -750,9 +738,7 @@ submitAllButton.addEventListener("click", async () => {
 
             const images = card.selectedFiles || [];
 
-            // --------------------------------------
             // UPLOAD PRODUCT IMAGES
-            // --------------------------------------
 
             const imageUrls = [];
             const imageDetails = [];
@@ -788,12 +774,9 @@ submitAllButton.addEventListener("click", async () => {
                 });
 
                 uploadedCount++;
-            }
-
-            // --------------------------------------
-            // SAVE PRODUCT TO FIRESTORE
+        
+           // SAVE PRODUCT TO FIRESTORE
             
-
             submitAllButton.innerHTML = `
                 <i class="bi bi-cloud-upload"></i>
                 Saving product...
