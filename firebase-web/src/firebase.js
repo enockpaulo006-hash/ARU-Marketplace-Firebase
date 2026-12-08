@@ -9,10 +9,8 @@ import {
     persistentMultipleTabManager
 } from "firebase/firestore";
 
-// ========================================
-// FIREBASE CONFIGURATION
-// ========================================
 
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
     apiKey: "AIzaSyA6rBsf6vmBHhc4gOVlhSL54KBsTUmFf6k",
     authDomain: "aru-marketplace.firebaseapp.com",
@@ -23,36 +21,24 @@ const firebaseConfig = {
     measurementId: "G-SQKDW8SXMH"
 };
 
-// ========================================
-// INITIALIZE FIREBASE
-// ========================================
 
+// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 
-// ========================================
 // FIREBASE AUTHENTICATION
-// ========================================
-
 export const auth = getAuth(app);
 
-// ========================================
 // FIRESTORE WITH PERSISTENT CACHING
-// ========================================
-
 export const db = initializeFirestore(app, {
     localCache: persistentLocalCache({
         tabManager: persistentMultipleTabManager()
     })
 });
 
-// ========================================
-// GOOGLE ANALYTICS
-// ========================================
 
+// GOOGLE ANALYTICS
 export const analytics = getAnalytics(app);
 
-// ========================================
-// EXPORT FIREBASE APP
-// ========================================
 
+// EXPORT FIREBASE APP
 export default app;
