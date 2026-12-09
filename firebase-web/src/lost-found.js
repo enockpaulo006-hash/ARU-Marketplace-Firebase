@@ -45,10 +45,8 @@ let currentUser = null;
 let selectedImage = null;
 let isSubmitting = false;
 
-// --------------------------------------------------
-// SHOW AND HIDE REPORT FORM
-// --------------------------------------------------
 
+// SHOW AND HIDE REPORT FORM
 toggleFormButton.addEventListener("click", () => {
     formPanel.hidden = !formPanel.hidden;
 
@@ -64,10 +62,8 @@ closeFormButton.addEventListener("click", () => {
     formPanel.hidden = true;
 });
 
-// --------------------------------------------------
-// AUTHENTICATION
-// --------------------------------------------------
 
+// AUTHENTICATION
 onAuthStateChanged(auth, (user) => {
     currentUser = user;
 
@@ -76,10 +72,7 @@ onAuthStateChanged(auth, (user) => {
     reportForm.hidden = !user;
 });
 
-// --------------------------------------------------
 // IMAGE SELECTION AND PREVIEW
-// --------------------------------------------------
-
 imageInput.addEventListener("change", async () => {
     const file = imageInput.files?.[0];
 
@@ -134,16 +127,12 @@ imageInput.addEventListener("change", async () => {
     }
 });
 
-// --------------------------------------------------
-// REFRESH PUBLIC ITEMS
-// --------------------------------------------------
 
+// REFRESH PUBLIC ITEMS
 refreshButton.addEventListener("click", loadPublicItems);
 
-// --------------------------------------------------
-// SUBMIT LOST OR FOUND REPORT
-// --------------------------------------------------
 
+// SUBMIT LOST OR FOUND REPORT
 reportForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -273,10 +262,8 @@ reportForm.addEventListener("submit", async (event) => {
     }
 });
 
-// --------------------------------------------------
-// LOAD PUBLIC APPROVED ITEM PHOTOS
-// --------------------------------------------------
 
+// LOAD PUBLIC APPROVED ITEM PHOTOS
 async function loadPublicItems() {
     publicGrid.replaceChildren();
 
@@ -362,9 +349,9 @@ async function loadPublicItems() {
     }
 }
 
-// --------------------------------------------------
+
 // CLOUDINARY IMAGE UPLOAD
-// --------------------------------------------------
+
 
 async function uploadToCloudinary(file) {
     const body = new FormData();
@@ -392,9 +379,8 @@ async function uploadToCloudinary(file) {
     };
 }
 
-// --------------------------------------------------
+
 // IMAGE OPTIMIZATION
-// --------------------------------------------------
 
 async function optimizeImage(file) {
     const image = await loadImage(file);
@@ -496,10 +482,8 @@ function canvasToBlob(canvas, quality) {
     });
 }
 
-// --------------------------------------------------
-// FORM MESSAGES
-// --------------------------------------------------
 
+// FORM MESSAGES
 function showFormMessage(message, type) {
     formMessage.textContent = message;
 
