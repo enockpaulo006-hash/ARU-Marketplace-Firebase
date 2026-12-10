@@ -668,10 +668,7 @@ if (productsContainer) {
 }
 
 
-// ========================================
 // EXPAND / COLLAPSE CATEGORY MENU
-// ========================================
-
 if (categoriesToggle && categoryMenu) {
 
     categoriesToggle.addEventListener(
@@ -730,10 +727,8 @@ if (categoriesToggle && categoryMenu) {
     );
 }
 
-// ========================================
-// CATEGORY SELECTION
-// ========================================
 
+// CATEGORY SELECTION
 function selectCategory(category) {
 
     selectedCategory =
@@ -760,10 +755,7 @@ function selectCategory(category) {
     renderProducts();
 }
 
-// ========================================
 // COMPACT CATEGORY BUTTONS
-// ========================================
-
 categoryIcons.forEach((button) => {
 
     button.addEventListener(
@@ -777,10 +769,7 @@ categoryIcons.forEach((button) => {
     );
 });
 
-// ========================================
 // EXPANDED CATEGORY MENU BUTTONS
-// ========================================
-
 categoryOptions.forEach((button) => {
 
     button.addEventListener(
