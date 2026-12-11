@@ -15,10 +15,8 @@ import {
 
 import { auth, db } from "./firebase.js";
 
-// ========================================
-// ELEMENTS
-// ========================================
 
+// ELEMENTS
 const welcomeMessage = document.getElementById("welcome-message");
 
 const productsContainer = document.getElementById("products-container");
@@ -29,24 +27,22 @@ const categoryMenu = document.getElementById("category-menu");
 const categoryIcons = document.querySelectorAll(".category-icon");
 const categoryOptions = document.querySelectorAll(".category-option");
 
-// ========================================
+
 // CACHE CONFIGURATION
-// ========================================
+
 
 // Cache is specific to this Firebase project.
 const PRODUCTS_CACHE_KEY =
     "aru_marketplace_active_products_v1";
 
-// ========================================
 // FILTER STATE
-// ========================================
+
 
 let allProducts = [];
 let selectedCategory = "all";
 
-// ========================================
+
 // CATEGORY NORMALIZATION
-// ========================================
 
 function normalizeCategory(value) {
     const category = String(value || "other")
@@ -65,10 +61,8 @@ function normalizeCategory(value) {
     return aliases[category] || category;
 }
 
-// ========================================
-// PRODUCT CACHE
-// ========================================
 
+// PRODUCT CACHE
 // Read previously saved products.
 function getCachedProducts() {
     try {
@@ -112,9 +106,7 @@ function saveProductsToCache(products) {
     }
 }
 
-// ========================================
 // PRODUCT DATE HANDLING
-// ========================================
 
 function getCreatedAtMillis(product) {
     const createdAt = product.createdAt;
@@ -147,10 +139,8 @@ function sortProducts(products) {
     });
 }
 
-// ========================================
 // AUTHENTICATION
 // Guests can browse without an account.
-// ========================================
 
 onAuthStateChanged(auth, async (user) => {
     if (!user) {
@@ -198,10 +188,8 @@ onAuthStateChanged(auth, async (user) => {
     }
 });
 
-// ========================================
 // LOADING INDICATOR
 // Only shown when there is no cached data.
-// ========================================
 
 function showProductsLoading() {
     if (!productsContainer) return;
@@ -219,10 +207,9 @@ function showProductsLoading() {
     `;
 }
 
-// ========================================
+
 // LOAD PUBLISHED PRODUCTS
 // CACHE FIRST + BACKGROUND REFRESH
-// ========================================
 
 async function loadProducts() {
     if (!productsContainer) {
@@ -317,10 +304,9 @@ async function loadProducts() {
 // Load products for guests and signed-in users.
 loadProducts();
 
-// ========================================
+
 // IMAGE OPTIMIZATION
 // Optimizes Cloudinary URLs only.
-// ========================================
 
 function getOptimizedImageUrl(url, width = 450) {
     if (typeof url !== "string" || !url) {
@@ -441,9 +427,8 @@ function renderProducts() {
         const productCard = document.createElement("div");
         productCard.className = "product-card";
 
-        // ========================================
+     
         // PRODUCT IMAGE
-        // ========================================
 
         const originalImageUrl =
             product.imageUrls?.[0] || "";
@@ -546,9 +531,9 @@ function renderProducts() {
         // Set image source after attaching listeners.
         image.src = imageUrl;
 
-        // ========================================
+       
         // PRODUCT INFORMATION
-        // ========================================
+
 
         const content = document.createElement("div");
 
