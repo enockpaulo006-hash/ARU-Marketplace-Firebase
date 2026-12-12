@@ -59,8 +59,8 @@ export async function createMarketplaceNotification({
             productId
         });
 
-        // Temporary visible diagnostic: the order may already be saved even
-        // though Firestore rejected the separate notification write.
+        // Temporary visible diagnostic: the order may already be saved even//
+        // though Firestore rejected the separate notification write.//
         const errorCode = error?.code || "unknown error";
         const errorMessage = error?.message || "No additional details were provided.";
         window.alert(
